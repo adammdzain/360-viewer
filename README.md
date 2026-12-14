@@ -1,0 +1,42 @@
+# 360 Viewer
+
+Double-click any image in Finder:
+
+- **360° photo** → opens in an interactive sphere viewer.
+- **anything else** → goes straight to the app that opened it before (Preview), ~0.3 s.
+
+A photo counts as 360° if it carries the GPano `ProjectionType=equirectangular` tag (DronePano exports,
+DJI, Insta360, Ricoh, GoPro…), or, with no tag, if it is exactly 2:1 and at least 2000 px wide.
+
+**Backup:** right-click any image → *Quick Actions* → **View in 360** forces it into the viewer.
+(If it's missing: System Settings → Keyboard → Keyboard Shortcuts → Services → Files and Folders → tick *View in 360*.)
+
+## Controls
+
+| | |
+|---|---|
+| Drag / two-finger swipe / arrow keys | look around |
+| Scroll wheel, pinch, ⌘-swipe, `+` `-` | zoom |
+| `F` or double-click | full screen |
+| `Space` | auto-rotate |
+| `R` | reset view |
+| `P` | open this file in Preview |
+
+Shows a quick 2048 px version at once, then the sharp version (up to 16384 px wide; 16-bit TIFFs supported).
+
+## Install / undo
+
+```
+./build.sh             # build, install to ~/Applications, install the Quick Action
+./build.sh --default   # ...and make it the default for JPEG / TIFF / PNG / HEIC
+```
+
+Undo: open **360 Viewer** → menu *360 Viewer → Restore Previous Default Apps*, or
+
+```
+~/Applications/360\ Viewer.app/Contents/MacOS/Pano360 --restore-defaults
+```
+
+Other commands: `--status`, `--check FILE…` (would it open as 360?), `--view FILE…`, `--render IN OUT.png [yaw pitch fov]`.
+
+Files: `Sources/main.swift` (whole app), `Info.plist`, `make_icon.swift`, `QuickAction/View in 360.workflow`, `build.sh`.
