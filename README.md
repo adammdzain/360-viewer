@@ -14,6 +14,24 @@ deliberately not made the default for DNG, so double-clicking drone frames still
 **Backup:** right-click any image → *Quick Actions* → **View in 360** forces it into the viewer.
 (If it's missing: System Settings → Keyboard → Keyboard Shortcuts → Services → Files and Folders → tick *View in 360*.)
 
+## Download
+
+**Mac app (Apple Silicon: M1 or newer, macOS 13+):**
+[**360-Viewer.zip** from the latest release](https://github.com/adammdzain/360-viewer/releases/latest).
+Unzip, then:
+
+1. Drag **360 Viewer.app** into **Applications**.
+2. Optional: double-click **View in 360.workflow** to install the right-click Quick Action.
+3. Optional: make it the default for JPEG / TIFF / PNG / HEIC (non-360 photos still go straight to Preview):
+   `"/Applications/360 Viewer.app/Contents/MacOS/Pano360" --make-default` — undo with `--restore-defaults`.
+
+The app is free and not signed with a paid Apple developer certificate, so the first time macOS says it
+*"cannot be opened"*. Click **Done**, open **System Settings → Privacy & Security**, and click **Open Anyway**
+next to *"360 Viewer was blocked…"*. (Or: `xattr -dr com.apple.quarantine "/Applications/360 Viewer.app"`.)
+
+Made to view panoramas from [DronePano](https://github.com/adammdzain/dronepano), but it opens any
+360° photo.
+
 ## Controls
 
 | | |
@@ -27,7 +45,7 @@ deliberately not made the default for DNG, so double-clicking drone frames still
 
 Shows a quick 2048 px version at once, then the sharp version (up to 16384 px wide; 16-bit TIFFs supported).
 
-## Install / undo
+## Build from source / undo
 
 ```
 ./build.sh             # build, install to ~/Applications, install the Quick Action
@@ -43,3 +61,7 @@ Undo: open **360 Viewer** → menu *360 Viewer → Restore Previous Default Apps
 Other commands: `--status`, `--check FILE…` (would it open as 360?), `--view FILE…`, `--render IN OUT.png [yaw pitch fov]`.
 
 Files: `Sources/main.swift` (whole app), `Info.plist`, `make_icon.swift`, `QuickAction/View in 360.workflow`, `build.sh`.
+
+## License
+
+MIT — see `LICENSE`.
