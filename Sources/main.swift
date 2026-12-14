@@ -17,6 +17,8 @@ import UniformTypeIdentifiers
 import simd
 
 let appBundleID = "local.pano360.viewer"
+// Types --make-default takes over. DNG is deliberately absent (Info.plist lists it for Open With only), so the
+// drone's original DNG frames don't route through the viewer.
 let handledTypes: [UTType] = [.jpeg, .tiff, .png, .heic]
 
 // MARK: - Detection

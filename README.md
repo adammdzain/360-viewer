@@ -8,6 +8,9 @@ Double-click any image in Finder:
 A photo counts as 360° if it carries the GPano `ProjectionType=equirectangular` tag (DronePano exports,
 DJI, Insta360, Ricoh, GoPro…), or, with no tag, if it is exactly 2:1 and at least 2000 px wide.
 
+**DNG panoramas** (DronePano's DNG export): right-click → *Open With* → **360 Viewer**, or *View in 360*. 360 Viewer is
+deliberately not made the default for DNG, so double-clicking drone frames still opens your usual raw app.
+
 **Backup:** right-click any image → *Quick Actions* → **View in 360** forces it into the viewer.
 (If it's missing: System Settings → Keyboard → Keyboard Shortcuts → Services → Files and Folders → tick *View in 360*.)
 
